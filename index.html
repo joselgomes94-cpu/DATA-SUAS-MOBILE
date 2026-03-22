@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>DATA SUAS LEGISLAÇÃO</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --v:#1a5c3a;--v2:#0f3d26;--vm:#2d7a52;--vp:#e8f5ee;
+  --d:#c9a84c;--dc:#f0d98a;
+  --c1:#1c1f23;--c2:#4a5568;--c3:#718096;--c4:#e2e8f0;--c5:#f7fafc;
+  --W:#fff;--bg:#eef2ef;
+  --cnas:#2563eb;--mds:#7c3aed;--fnas:#d97706;--lei:#059669;
+  --rev:#b91c1c;--rev-bg:#fef2f2;--rev-brd:#fca5a5;
+  --novo-cor:#15803d;
+}
+html,body{height:100%;font-family:'DM Sans',sans-serif;background:var(--bg)}
+body{display:flex;justify-content:center;align-items:flex-start;padding:20px 10px 40px}
+.phone{width:393px;min-height:852px;background:var(--c5);border-radius:50px;
+  box-shadow:0 40px 100px rgba(0,0,0,.3),0 0 0 11px #111,inset 0 0 0 2px #2a2a2a;
+  overflow:hidden;position:relative;display:flex;flex-direction:column}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:126px;height:34px;background:#111;border-radius:0 0 20px 20px;z-index:999}
+/* HEADER */
+.hdr{background:linear-gradient(145deg,var(--v),var(--v2));
+  padding:52px 18px 18px;position:relative;overflow:hidden;flex-shrink:0}
+.hdr::before{content:'';position:absolute;top:-50px;right:-40px;width:200px;height:200px;
+  background:radial-gradient(circle,rgba(201,168,76,.2),transparent 70%);border-radius:50%}
+.ht{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.logo{width:42px;height:42px;border-radius:11px;background:var(--d);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif;font-weight:800;font-size:9px;color:var(--v);
+  flex-shrink:0;line-height:1.1;text-align:center}
+.ht h1{font-family:'Fraunces',serif;font-size:17px;font-weight:800;
+  color:#fff;letter-spacing:-.3px;line-height:1.15}
+.ht p{font-size:9px;color:rgba(255,255,255,.6);letter-spacing:.9px;
+  text-transform:uppercase;margin-top:2px}
+.stats{display:flex;gap:6px;position:relative;z-index:1;flex-wrap:wrap}
+.st{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+  border-radius:20px;padding:5px 10px;font-size:9.5px;color:rgba(255,255,255,.88)}
+.st strong{color:var(--dc);font-weight:700}
+.st.sr{background:rgba(185,28,28,.25);border-color:rgba(252,165,165,.35)}
+.st.sr strong{color:#fca5a5}
+.st.sn{background:rgba(21,128,61,.3);border-color:rgba(134,239,172,.4)}
+.st.sn strong{color:#bbf7d0}
+/* BUSCA */
+.sbar{background:linear-gradient(145deg,var(--v),var(--v2));padding:0 16px 16px;flex-shrink:0}
+.sbox{display:flex;align-items:center;background:var(--W);border-radius:13px;
+  padding:0 14px;gap:9px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.si{font-size:15px;color:var(--vm);flex-shrink:0}
+.sbox input{flex:1;border:none;outline:none;font-family:'DM Sans',sans-serif;
+  font-size:13.5px;color:var(--c1);padding:13px 0;background:transparent}
+.sbox input::placeholder{color:var(--c3)}
+#btnClear{background:var(--c4);border:none;border-radius:50%;width:22px;height:22px;
+  font-size:11px;cursor:pointer;align-items:center;justify-content:center;
+  color:var(--c2);display:none;flex-shrink:0}
+#btnClear.show{display:flex}
+/* TABS */
+.tabs{background:var(--W);display:flex;border-bottom:2px solid var(--c4);
+  flex-shrink:0;position:sticky;top:0;z-index:50}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:10px 4px 9px;cursor:pointer;font-size:9.5px;font-weight:700;
+  letter-spacing:.3px;text-transform:uppercase;color:var(--c3);
+  border-bottom:2.5px solid transparent;margin-bottom:-2px;transition:all .2s;user-select:none}
+.tab .ti{font-size:17px}.tab.on{color:var(--v);border-bottom-color:var(--v)}
+/* FILTROS RÁPIDOS */
+.fbar{background:var(--W);display:flex;gap:6px;padding:10px 14px;
+  overflow-x:auto;border-bottom:1px solid var(--c4);flex-shrink:0}
+.fbar::-webkit-scrollbar{display:none}
+.fx{flex-shrink:0;padding:5px 13px;border-radius:20px;font-size:11px;font-weight:600;
+  cursor:pointer;border:1.5px solid var(--c4);background:var(--W);
+  color:var(--c2);white-space:nowrap;user-select:none;transition:all .15s}
+.fx.on{background:var(--v);border-color:var(--v);color:#fff}
+.fx.fxr.on{background:var(--rev);border-color:var(--rev)}
+.fx.fxn.on{background:var(--novo-cor);border-color:var(--novo-cor)}
+/* CONTENT */
+.content{flex:1;overflow-y:auto;padding:14px;scroll-behavior:smooth}
+.content::-webkit-scrollbar{display:none}
+.panel{display:none}.panel.on{display:block}
+.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:12px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:6px 14px;border-radius:20px;font-size:11.5px;
+  font-weight:600;cursor:pointer;border:1.5px solid var(--c4);
+  background:var(--W);color:var(--c2);transition:all .15s;white-space:nowrap;user-select:none}
+.chip.on{background:var(--v);border-color:var(--v);color:#fff}
+.slbl{font-size:10.5px;font-weight:700;color:var(--c3);letter-spacing:.8px;
+  text-transform:uppercase;display:flex;align-items:center;gap:7px;margin:14px 0 8px}
+.slbl::after{content:'';flex:1;height:1px;background:var(--c4)}
+/* CARD BASE */
+.card{background:var(--W);border-radius:14px;padding:13px 13px 11px;
+  margin-bottom:9px;box-shadow:0 2px 10px rgba(26,92,58,.07);cursor:pointer;
+  border-left:4px solid transparent;transition:transform .18s,box-shadow .18s;
+  animation:fu .3s ease both}
+.card:hover{transform:translateY(-2px);box-shadow:0 4px 20px rgba(26,92,58,.12)}
+.card:active{transform:scale(.98)}
+.card.cnas{border-left-color:var(--cnas)}.card.mds{border-left-color:var(--mds)}
+.card.fnas{border-left-color:var(--fnas)}.card.lei{border-left-color:var(--lei)}
+/* CARD REVOGADA */
+.card.rv{background:#fff8f8;border-left-color:var(--rev)!important;opacity:.85}
+.card.rv .cnum{text-decoration:line-through;text-decoration-color:var(--rev);text-decoration-thickness:2px}
+.card.rv .ctit{color:var(--c3)}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+/* BADGES */
+.ch{display:flex;align-items:center;gap:5px;margin-bottom:6px;flex-wrap:wrap}
+.bdg{padding:3px 8px;border-radius:6px;font-size:8.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.bc{background:#dbeafe;color:#1d4ed8}.bm{background:#ede9fe;color:#6d28d9}
+.bf{background:#fef3c7;color:#92400e}.bl{background:#d1fae5;color:#065f46}
+.brev{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+.bnov{background:#dcfce7;color:#15803d;border:1px solid #86efac}
+.cnum{font-family:'Fraunces',serif;font-size:13px;font-weight:700;color:var(--c1);flex:1;min-width:0}
+.cano{font-size:10px;color:var(--c3);flex-shrink:0}
+.ctit{font-size:12.5px;color:var(--c2);line-height:1.5;margin-bottom:8px}
+.ctags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{background:var(--c5);color:var(--c3);font-size:9.5px;padding:2px 8px;border-radius:20px;border:1px solid var(--c4)}
+.tag.tr{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+mark{background:var(--dc);color:var(--c1);border-radius:2px;padding:0 1px}
+/* BANNER REVOGADA no card */
+.rbanner{display:flex;align-items:flex-start;gap:7px;
+  background:#fff0f0;border:1px solid var(--rev-brd);border-radius:8px;
+  padding:7px 10px;margin-top:8px}
+.rbanner-i{font-size:14px;flex-shrink:0;margin-top:1px}
+.rbanner-t{font-size:10.5px;color:var(--rev);line-height:1.4;font-weight:600}
+.rbanner-t em{font-weight:400;color:#7f1d1d;font-style:normal}
+.rcnt{font-size:11.5px;color:var(--c3);margin-bottom:10px;display:none}.rcnt.show{display:block}
+/* GRID ÓRGÃO */
+.og{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.oc{background:var(--W);border-radius:14px;padding:15px 13px;cursor:pointer;
+  box-shadow:0 2px 10px rgba(26,92,58,.07);transition:all .2s;border:none;text-align:left}
+.oc:hover{transform:translateY(-2px);box-shadow:0 4px 20px rgba(26,92,58,.12)}.oc:active{transform:scale(.97)}
+.oi{font-size:28px;display:block;margin-bottom:7px}
+.on2{font-family:'Fraunces',serif;font-size:16px;font-weight:800;color:var(--c1);margin-bottom:2px}
+.of2{font-size:9.5px;color:var(--c3);line-height:1.4;margin-bottom:9px}
+.ocnt{font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:20px;display:inline-block}
+.oc-cnas{border-top:3px solid var(--cnas)}.oc-mds{border-top:3px solid var(--mds)}
+.oc-fnas{border-top:3px solid var(--fnas)}.oc-lei{border-top:3px solid var(--lei)}
+.oc-cnas .ocnt{background:#dbeafe;color:#1d4ed8}.oc-mds .ocnt{background:#ede9fe;color:#6d28d9}
+.oc-fnas .ocnt{background:#fef3c7;color:#92400e}.oc-lei .ocnt{background:#d1fae5;color:#065f46}
+/* TEMA */
+.tc{background:var(--W);border-radius:14px;padding:13px;margin-bottom:8px;
+  box-shadow:0 2px 10px rgba(26,92,58,.07);cursor:pointer;
+  display:flex;align-items:center;gap:11px;transition:all .2s}
+.tc:hover{transform:translateX(4px);box-shadow:0 4px 20px rgba(26,92,58,.12)}
+.tic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.tin{flex:1}.tnom{font-size:13.5px;font-weight:700;color:var(--c1);margin-bottom:2px}
+.tcnt{font-size:11px;color:var(--c3)}.tarr{color:var(--c4);font-size:20px}
+/* EMPTY */
+.empty{text-align:center;padding:44px 20px}
+.ei{font-size:48px;margin-bottom:12px}
+.et{font-family:'Fraunces',serif;font-size:17px;color:var(--c1);margin-bottom:6px}
+.es{font-size:12.5px;color:var(--c3)}
+/* BNAV */
+.bnav{background:var(--W);border-top:1px solid var(--c4);display:flex;padding:7px 0 18px;flex-shrink:0}
+.bn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  cursor:pointer;padding:4px 0;font-size:9.5px;font-weight:600;color:var(--c3);
+  transition:color .2s;user-select:none}
+.bn .ni{font-size:19px}.bn.on{color:var(--v)}
+.ndot{width:4px;height:4px;background:var(--v);border-radius:50%;opacity:0;margin-top:1px}
+.bn.on .ndot{opacity:1}
+/* OVERLAY DETALHE */
+.det{position:absolute;inset:0;z-index:300;display:flex;flex-direction:column;
+  background:var(--c5);transform:translateY(100%);
+  transition:transform .35s cubic-bezier(.25,.46,.45,.94)}
+.det.open{transform:translateY(0)}
+.dh{background:linear-gradient(145deg,var(--v),var(--v2));
+  padding:52px 16px 16px;display:flex;align-items:flex-start;gap:12px;flex-shrink:0}
+.dh.rv{background:linear-gradient(145deg,#991b1b,#7f1d1d)}
+.bbk{background:rgba(255,255,255,.15);border:none;border-radius:10px;
+  width:38px;height:38px;font-size:19px;color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.dm{flex:1}
+.dnum{font-family:'Fraunces',serif;font-size:18px;font-weight:800;color:#fff;line-height:1.2;margin:4px 0}
+.dnum.rc{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.5);text-decoration-thickness:2px}
+.ddt{font-size:10.5px;color:rgba(255,255,255,.65)}
+.bfv{background:rgba(255,255,255,.15);border:none;border-radius:10px;
+  width:38px;height:38px;font-size:19px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.db{flex:1;overflow-y:auto;padding:18px 16px 30px}
+.db::-webkit-scrollbar{display:none}
+.dtit{font-family:'Fraunces',serif;font-size:17px;font-weight:700;
+  color:var(--c1);line-height:1.4;margin-bottom:10px}
+.ddiv{height:3px;border-radius:2px;width:56px;margin-bottom:18px}
+.dst{font-size:10.5px;font-weight:800;color:var(--v);text-transform:uppercase;
+  letter-spacing:.9px;margin:18px 0 7px}
+.dtxt{font-size:13.5px;color:var(--c2);line-height:1.75;white-space:pre-wrap}
+.dtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.dtag{background:var(--vp);color:var(--vm);font-size:11.5px;padding:5px 12px;border-radius:20px;font-weight:600}
+.dtag.dtr{background:#fee2e2;color:var(--rev)}
+/* CAIXA REVOGADA */
+.rbox{background:#fff0f0;border:2px solid var(--rev);border-radius:14px;padding:14px;margin:4px 0 16px}
+.rbox-top{display:flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:800;color:var(--rev);
+  text-transform:uppercase;letter-spacing:.7px;margin-bottom:10px}
+.rbox-top span{font-size:20px}
+.rbox-body{font-size:13px;color:#7f1d1d;line-height:1.65}
+.rbox-body strong{color:var(--rev)}
+.rbox-btn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;
+  background:var(--rev);color:#fff;font-size:12px;font-weight:700;
+  padding:7px 14px;border-radius:8px;cursor:pointer;transition:background .15s}
+.rbox-btn:hover{background:#991b1b}
+/* CAIXA REVOGOU */
+.vbox{background:#f0fdf4;border:2px solid #16a34a;border-radius:14px;padding:14px;margin:4px 0 16px}
+.vbox-top{display:flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:800;color:#15803d;
+  text-transform:uppercase;letter-spacing:.7px;margin-bottom:10px}
+.vbox-top span{font-size:20px}
+.vitem{display:flex;align-items:flex-start;gap:8px;
+  background:var(--W);border:1px solid #bbf7d0;border-radius:8px;
+  padding:9px 10px;margin-bottom:6px;cursor:pointer;transition:background .15s}
+.vitem:last-child{margin-bottom:0}.vitem:hover{background:#f0fdf4}
+.vitem-num{font-size:12px;font-weight:700;color:#15803d;line-height:1.3}
+.vitem-tit{font-size:11px;color:var(--c2);line-height:1.4;margin-top:2px}
+.vico{font-size:15px;flex-shrink:0;margin-top:1px}
+/* BOTÕES */
+.dact{margin-top:24px;display:flex;flex-direction:column;gap:10px}
+.bdoc{display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:var(--v);color:#fff;border:none;border-radius:14px;
+  padding:15px 20px;font-family:'DM Sans',sans-serif;cursor:pointer;
+  width:100%;box-shadow:0 6px 20px rgba(26,92,58,.3);transition:background .2s}
+.bdoc:hover{background:var(--vm)}
+.bdoc.brv{background:var(--rev);box-shadow:0 6px 20px rgba(185,28,28,.3)}
+.bdoc.brv:hover{background:#991b1b}
+.bdocm{font-size:15px;font-weight:700}.bdocs{font-size:10.5px;color:rgba(255,255,255,.75)}
+.bsh{display:flex;align-items:center;justify-content:center;
+  background:var(--W);color:var(--c1);border:1.5px solid var(--c4);
+  border-radius:14px;padding:13px 20px;font-family:'DM Sans',sans-serif;
+  font-size:13.5px;font-weight:600;cursor:pointer;width:100%;transition:background .15s}
+.bsh:hover{background:var(--c5)}
+.dlbl{font-size:10px;color:var(--c3);margin-top:18px;margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px}
+.durl{font-size:10.5px;color:#2563eb;word-break:break-all;cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="phone">
+<div class="notch"></div>
+<!-- HEADER -->
+<div class="hdr">
+  <div class="ht">
+    <div class="logo">DATA<br>SUAS</div>
+    <div><h1>DATA SUAS LEGISLAÇÃO</h1><p>PNAS · SUAS · Controle Social</p></div>
+  </div>
+  <div class="stats">
+    <div class="st"><strong id="stT">0</strong> normas</div>
+    <div class="st"><strong id="stV">0</strong> vigentes</div>
+    <div class="st sr"><strong id="stR">0</strong> revogadas</div>
+    <div class="st sn"><strong id="stN">0</strong> novas 2025</div>
+  </div>
+</div>
+<!-- BUSCA -->
+<div class="sbar">
+  <div class="sbox"><span class="si">🔍</span>
+    <input id="searchInput" type="text" placeholder="Buscar número, palavra-chave, norma revogadora...">
+    <button id="btnClear">✕</button>
+  </div>
+</div>
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab on" data-t="todos"><span class="ti">📋</span>Todos</div>
+  <div class="tab" data-t="orgao"><span class="ti">🏛️</span>Órgão</div>
+  <div class="tab" data-t="tema"><span class="ti">📂</span>Tema</div>
+  <div class="tab" data-t="data"><span class="ti">📅</span>Data</div>
+</div>
+<!-- FILTROS RÁPIDOS -->
+<div class="fbar">
+  <div class="fx on" data-fx="todos">📋 Todas</div>
+  <div class="fx" data-fx="vigente">✅ Vigentes</div>
+  <div class="fx fxr" data-fx="revogada">🚫 Revogadas</div>
+  <div class="fx fxn" data-fx="novo">🆕 Novas 2025</div>
+</div>
+<!-- CONTENT -->
+<div class="content" id="mainContent">
+  <div class="panel on" id="panel-todos">
+    <div class="chips" id="chipsFiltro">
+      <div class="chip on" data-f="todos">Todos</div>
+      <div class="chip" data-f="cnas">CNAS</div>
+      <div class="chip" data-f="mds">MDS</div>
+      <div class="chip" data-f="fnas">FNAS</div>
+      <div class="chip" data-f="lei">Leis</div>
+    </div>
+    <div class="rcnt" id="rcnt"></div>
+    <div id="cardList"></div>
+    <div class="empty" id="emptyState" style="display:none">
+      <div class="ei">🔍</div><div class="et">Nenhum resultado</div>
+      <div class="es">Tente outros termos ou remova os filtros</div>
+    </div>
+  </div>
+  <div class="panel" id="panel-orgao"><div class="slbl">Selecione o órgão emissor</div><div class="og" id="orgGrid"></div></div>
+  <div class="panel" id="panel-tema"><div class="slbl">Selecione o tema</div><div id="temaList"></div></div>
+  <div class="panel" id="panel-data">
+    <div class="chips" id="chipsAno" style="padding-bottom:12px;margin-bottom:4px;"></div>
+    <div id="dataList"></div>
+  </div>
+</div>
+<!-- BNAV -->
+<div class="bnav">
+  <div class="bn on" data-n="todos"><span class="ni">🔍</span><span>Pesquisa</span><div class="ndot"></div></div>
+  <div class="bn" data-n="orgao"><span class="ni">🏛️</span><span>Órgão</span><div class="ndot"></div></div>
+  <div class="bn" data-n="tema"><span class="ni">📂</span><span>Tema</span><div class="ndot"></div></div>
+  <div class="bn" data-n="data"><span class="ni">📅</span><span>Data</span><div class="ndot"></div></div>
+  <div class="bn" data-n="salvos"><span class="ni">⭐</span><span>Salvos</span><div class="ndot"></div></div>
+</div>
+<!-- DETALHE -->
+<div class="det" id="detalhe">
+  <div class="dh" id="dH">
+    <button class="bbk" id="btnBack">←</button>
+    <div class="dm"><span class="bdg" id="dBdg"></span><div class="dnum" id="dNum"></div><div class="ddt" id="dDt"></div></div>
+    <button class="bfv" id="btnFav">☆</button>
+  </div>
+  <div class="db">
+    <div class="dtit" id="dTit"></div>
+    <div class="ddiv" id="dDiv"></div>
+    <!-- CAIXA REVOGADA -->
+    <div class="rbox" id="rBox" style="display:none">
+      <div class="rbox-top"><span>🚫</span>NORMA REVOGADA</div>
+      <div class="rbox-body" id="rBoxBody"></div>
+      <div class="rbox-btn" id="rBoxBtn">🔗 Ver norma revogadora →</div>
+    </div>
+    <!-- CAIXA REVOGOU -->
+    <div class="vbox" id="vBox" style="display:none">
+      <div class="vbox-top"><span>✅</span>ESTA NORMA REVOGOU</div>
+      <div id="vLista"></div>
+    </div>
+    <div class="dst">📄 Ementa</div><div class="dtxt" id="dEm"></div>
+    <div class="dst">📋 Principais Disposições</div><div class="dtxt" id="dDi"></div>
+    <div class="dst">🏷️ Palavras-chave</div><div class="dtags" id="dTags"></div>
+    <div class="dact">
+      <button class="bdoc" id="btnDoc"><span class="bdocm">📄 Abrir Documento Oficial</span><span class="bdocs">Diário Oficial / Portal MDS / Planalto</span></button>
+      <button class="bsh" id="btnShare">↗ Compartilhar esta norma</button>
+    </div>
+    <div class="dlbl">Link oficial:</div>
+    <div class="durl" id="dUrl"></div>
+  </div>
+</div>
+</div><!-- /phone -->
+<script>
+const TEMAS=[
+  {id:'legislacao-base',      nome:'Legislação Base',             icon:'📜',bg:'#d1fae5',cor:'#065f46'},
+  {id:'protecao-basica',      nome:'Proteção Social Básica',      icon:'🏠',bg:'#dbeafe',cor:'#1d4ed8'},
+  {id:'protecao-especial',    nome:'Proteção Social Especial',    icon:'🛡️',bg:'#fce7f3',cor:'#9d174d'},
+  {id:'gestao-financiamento', nome:'Gestão e Financiamento',      icon:'💼',bg:'#fef3c7',cor:'#92400e'},
+  {id:'servicos',             nome:'Serviços Socioassistenciais', icon:'🤝',bg:'#ede9fe',cor:'#6d28d9'},
+  {id:'controle-social',      nome:'Controle Social',             icon:'⚖️',bg:'#fee2e2',cor:'#991b1b'},
+  {id:'entidades',            nome:'Entidades e Organizações',    icon:'🏢',bg:'#e0f2fe',cor:'#0c4a6e'},
+  {id:'cuidados',             nome:'Política de Cuidados',        icon:'🤲',bg:'#fef9c3',cor:'#854d0e'},
+];
+// ── LEGENDA DOS CAMPOS ─────────────────────────────────
+// rev  : null = vigente
+//        {por:'Nome da norma revogadora', motivo:'Explicação'} = revogada
+// revoga: [] = lista de normas que ESTA norma revogou
+// novo : true = badge NOVO (2025)
+// ──────────────────────────────────────────────────────
+const LEG=[
+{id:1,o:'lei',tipo:'Lei Federal',ano:1993,novo:false,rev:null,revoga:[],
+num:'Lei nº 8.742/1993',tit:'Lei Orgânica da Assistência Social — LOAS',
+ementa:'Marco legal que define a Assistência Social como política pública, direito do cidadão e dever do Estado, de caráter não contributivo. Alterada pela Lei nº 12.435/2011.',
+disp:`• Define os princípios da AS: supremacia do atendimento, universalização, dignidade, igualdade
+• Cria o Sistema Único de Assistência Social – SUAS
+• Institui o BPC (idosos e PcD) e os Benefícios Eventuais
+• Organiza serviços, programas e projetos socioassistenciais
+• Regulamenta o controle social (CNAS, conselhos estaduais/municipais)
+• Define o financiamento e cofinanciamento entre os entes federados`,
+tags:['LOAS','BPC','SUAS','Benefícios','Controle Social'],link:'https://www.planalto.gov.br/ccivil_03/leis/l8742compilado.htm',tema:'legislacao-base'},
+
+{id:2,o:'lei',tipo:'Lei Federal',ano:2011,novo:false,rev:null,revoga:[],
+num:'Lei nº 12.435/2011',tit:'Consolidação do SUAS na LOAS',
+ementa:'Altera a LOAS para incorporar formalmente o SUAS, seus níveis de atenção, financiamento e gestão descentralizada.',
+disp:`• Consolida o SUAS na LOAS com definição legal dos níveis de proteção
+• Define Proteção Social Básica e Especial (média e alta complexidade)
+• Regulamenta entidades sem fins lucrativos no SUAS
+• Estabelece o papel do CNAS, CEAS e CMAS
+• Trata da Vigilância Socioassistencial`,
+tags:['SUAS','LOAS','Proteção Básica','Proteção Especial'],link:'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12435.htm',tema:'legislacao-base'},
+
+{id:3,o:'lei',tipo:'Lei Federal',ano:1990,novo:false,rev:null,revoga:[],
+num:'Lei nº 8.069/1990',tit:'Estatuto da Criança e do Adolescente — ECA',
+ementa:'Regulamenta direitos e proteção integral a crianças e adolescentes.',
+disp:`• Define medidas protetivas para crianças e adolescentes em risco
+• Regula o acolhimento institucional e familiar
+• Trata do Conselho Tutelar e suas atribuições
+• Fundamenta a atuação do SUAS na proteção integral à infância`,
+tags:['ECA','Criança','Adolescente','Proteção Integral','Conselho Tutelar'],link:'https://www.planalto.gov.br/ccivil_03/leis/l8069.htm',tema:'legislacao-base'},
+
+{id:4,o:'lei',tipo:'Lei Federal',ano:2003,novo:false,rev:null,revoga:[],
+num:'Lei nº 10.741/2003',tit:'Estatuto do Idoso',
+ementa:'Regula os direitos assegurados às pessoas com 60 anos ou mais.',
+disp:`• Garante o BPC ao idoso (renda per capita < 1/4 SM)
+• Regulamenta serviços de assistência social ao idoso
+• Trata do acolhimento institucional (ILPIs)
+• Proíbe discriminação e violência contra o idoso`,
+tags:['Idoso','BPC','ILPI','Estatuto do Idoso'],link:'https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741.htm',tema:'legislacao-base'},
+
+{id:5,o:'lei',tipo:'Lei Federal',ano:2015,novo:false,rev:null,revoga:[],
+num:'Lei nº 13.146/2015',tit:'Lei Brasileira de Inclusão — LBI',
+ementa:'Institui a Lei Brasileira de Inclusão da Pessoa com Deficiência.',
+disp:`• Garante o BPC à PcD
+• Regulamenta serviços assistenciais para PcD no SUAS
+• Trata das Residências Inclusivas
+• Integra SUAS com políticas de inclusão e acessibilidade`,
+tags:['LBI','Deficiência','PcD','BPC','Residência Inclusiva'],link:'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm',tema:'legislacao-base'},
+
+{id:6,o:'lei',tipo:'Lei Federal',ano:2023,novo:false,rev:null,
+revoga:['Lei nº 10.836/2004 — Programa Bolsa Família (versão original)'],
+num:'Lei nº 14.601/2023',tit:'Novo Programa Bolsa Família',
+ementa:'Institui o novo Programa Bolsa Família. Revogou a Lei nº 10.836/2004.',
+disp:`• Benefício básico de R$ 600,00 por família
+• Complemento Familiar (por integrante em extrema pobreza)
+• Complemento Primeira Infância (crianças de 0 a 6 anos)
+• Benefício de Renda de Cidadania
+• Revisão cadastral periódica obrigatória`,
+tags:['Bolsa Família','Transferência de Renda','Primeira Infância'],link:'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/L14601.htm',tema:'protecao-basica'},
+
+{id:7,o:'lei',tipo:'Lei Federal',ano:2004,novo:false,
+rev:{por:'Lei nº 14.601/2023',motivo:'Revogada pela nova lei do Programa Bolsa Família, que ampliou os benefícios, criou complementos (Familiar, Primeira Infância, Renda de Cidadania) e atualizou os critérios de elegibilidade e gestão do programa.'},
+revoga:[],
+num:'Lei nº 10.836/2004',tit:'Programa Bolsa Família (versão original)',
+ementa:'Criou o Programa Bolsa Família unificando programas anteriores. Revogada pela Lei nº 14.601/2023.',
+disp:`• Unificou Bolsa Escola, Bolsa Alimentação, Auxílio Gás e Cartão Alimentação
+• Definiu elegibilidade por renda per capita
+• Estabeleceu condicionalidades de saúde e educação
+• Criou o Cadastro Único para Programas Sociais`,
+tags:['Bolsa Família','Transferência de Renda','CadÚnico'],link:'https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/lei/l10.836.htm',tema:'protecao-basica'},
+
+{id:8,o:'lei',tipo:'Lei Federal',ano:2009,novo:false,rev:null,revoga:[],
+num:'Lei nº 12.101/2009',tit:'Certificação de Entidades Beneficentes — CEBAS',
+ementa:'Dispõe sobre a certificação das entidades beneficentes de AS e isenções previdenciárias.',
+disp:`• Critérios para concessão do CEBAS (saúde, educação, AS)
+• Regulamenta isenção de contribuições previdenciárias
+• Estabelece prestação de contas e transparência
+• Define percentuais mínimos de gratuidade`,
+tags:['CEBAS','Entidades','Filantropia','Isenção'],link:'https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2009/lei/l12101.htm',tema:'entidades'},
+
+{id:9,o:'lei',tipo:'Lei Federal',ano:2014,novo:false,rev:null,revoga:[],
+num:'Lei nº 13.019/2014',tit:'Marco Regulatório das OSC — MROSC',
+ementa:'Estabelece o regime jurídico das parcerias entre administração pública e organizações da sociedade civil.',
+disp:`• Cria Termo de Colaboração, Termo de Fomento e Acordo de Cooperação
+• Define prestação de contas por resultados
+• Regulamenta o chamamento público
+• Aplica-se a todas as entidades parceiras do SUAS`,
+tags:['MROSC','OSC','Parceria','Chamamento Público'],link:'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l13019.htm',tema:'entidades'},
+
+{id:10,o:'lei',tipo:'Lei Complementar',ano:2024,novo:false,rev:null,revoga:[],
+num:'Lei Complementar nº 210/2024',tit:'LC — Emendas Parlamentares e Ações Estruturantes',
+ementa:'Disciplina a execução de emendas parlamentares de bancada e comissão. Base para as Portarias MDS nº 1.044 e 1.045/2024.',
+disp:`• Exige que o MDS publique critérios para emendas de bancada e comissão
+• Base legal para a Portaria MDS nº 1.045/2024
+• Garante rastreabilidade e transparência no uso dos recursos`,
+tags:['Emendas Parlamentares','Bancada','Comissão'],link:'https://www.planalto.gov.br',tema:'gestao-financiamento'},
+
+{id:11,o:'cnas',tipo:'Resolução CNAS',ano:2004,novo:false,rev:null,revoga:[],
+num:'Resolução CNAS nº 145/2004',tit:'Política Nacional de Assistência Social — PNAS/2004',
+ementa:'Aprova a PNAS, estabelecendo os princípios, diretrizes e a estrutura organizacional do SUAS.',
+disp:`• Define a matricialidade sociofamiliar como eixo estruturante
+• Organiza o SUAS por níveis de proteção
+• Introduz a Vigilância Socioassistencial
+• Estabelece o território como base da política`,
+tags:['PNAS','SUAS','Política Nacional','Territorialidade','Família'],link:'https://www.mds.gov.br/webarquivos/publicacao/assistencia_social/Normativas/PNAS2004.pdf',tema:'legislacao-base'},
+
+{id:12,o:'cnas',tipo:'Resolução CNAS',ano:2005,novo:false,rev:null,revoga:[],
+num:'Resolução CNAS nº 130/2005',tit:'NOB/SUAS 2005',
+ementa:'Aprova a NOB/SUAS, regulamentando os níveis de gestão, financiamento e habilitação.',
+disp:`• Níveis de gestão: inicial, básica e plena
+• Regulamenta o cofinanciamento federal, estadual e municipal
+• Estabelece o Pacto de Aprimoramento do SUAS
+• Cria a Rede SUAS e regulamenta CIT e CIB`,
+tags:['NOB SUAS','Gestão','Cofinanciamento','Habilitação','CIT'],link:'https://www.mds.gov.br/webarquivos/public/nob_suas.pdf',tema:'gestao-financiamento'},
+
+{id:13,o:'cnas',tipo:'Resolução CNAS',ano:2006,novo:false,rev:null,revoga:[],
+num:'Resolução CNAS nº 269/2006',tit:'NOB-RH/SUAS',
+ementa:'Aprova a NOB-RH, dispondo sobre equipes de referência e gestão do trabalho no SUAS.',
+disp:`• Define equipes de referência mínimas por porte do município
+• Veda terceirização de cargos essenciais do SUAS
+• Estabelece diretrizes para capacitação e educação permanente`,
+tags:['NOB-RH','Recursos Humanos','Equipe de Referência','Trabalhadores'],link:'https://www.mds.gov.br/webarquivos/arquivo/assistencia_social/nob_rh.pdf',tema:'gestao-financiamento'},
+
+{id:14,o:'cnas',tipo:'Resolução CNAS',ano:2009,novo:false,rev:null,revoga:[],
+num:'Resolução CNAS nº 109/2009',tit:'Tipificação Nacional de Serviços Socioassistenciais',
+ementa:'Padroniza todos os serviços da proteção básica e especial em âmbito nacional.',
+disp:`PROTEÇÃO BÁSICA: PAIF (CRAS) · SCFV · Serviço no Domicílio para PcD e Idosos
+
+PROTEÇÃO ESPECIAL MÉDIA COMPLEXIDADE:
+PAEFI (CREAS) · Abordagem Social · MSE · Serviço para PcD e Idosos
+
+PROTEÇÃO ESPECIAL ALTA COMPLEXIDADE:
+Acolhimento Institucional (abrigo, casa-lar, república, res. inclusiva, ILPI)
+Família Acolhedora · Proteção em Calamidade`,
+tags:['Tipificação','PAIF','PAEFI','SCFV','Acolhimento','MSE'],link:'https://www.mds.gov.br/webarquivos/publicacao/assistencia_social/Normativas/tipificacao.pdf',tema:'servicos'},
+
+{id:15,o:'cnas',tipo:'Resolução CNAS',ano:2011,novo:false,
+rev:{por:'Resolução CNAS/MDS nº 182/2025',motivo:'Revogada pela nova norma que atualizou e ampliou as diretrizes para enquadramento de serviços de assessoramento e defesa de direitos no SUAS. Prazo de adequação das OSCs: até 30/04/2026.'},
+revoga:[],
+num:'Resolução CNAS nº 27/2011',tit:'Assessoramento e Defesa de Direitos no SUAS',
+ementa:'Definia as atividades de assessoramento e defesa de direitos no SUAS. Revogada pela Resolução CNAS/MDS nº 182/2025.',
+disp:`• Definia critérios para enquadramento de serviços de assessoramento
+• Distinguia entidades de atendimento, assessoramento e defesa de direitos
+• Orientava a inscrição nos conselhos de AS`,
+tags:['Assessoramento','Defesa de Direitos','Entidades'],link:'https://www.mds.gov.br',tema:'entidades'},
+
+{id:16,o:'cnas',tipo:'Resolução CNAS',ano:2011,novo:false,rev:null,revoga:[],
+num:'Resolução CNAS nº 17/2011',tit:'Categorias Profissionais do SUAS',
+ementa:'Ratifica as categorias profissionais de nível superior que compõem as equipes de referência.',
+disp:`• Assistente Social e Psicólogo como profissionais essenciais
+• Regulamenta cargos de coordenação técnica
+• Orienta sobre outras categorias (pedagogo, sociólogo, advogado)`,
+tags:['Profissionais','Assistente Social','Psicólogo','Equipe de Referência'],link:'https://www.mds.gov.br',tema:'gestao-financiamento'},
+
+{id:17,o:'cnas',tipo:'Resolução CNAS',ano:2012,novo:false,rev:null,revoga:[],
+num:'Resolução CNAS nº 33/2012',tit:'NOB/SUAS 2012',
+ementa:'Aprova a NOB/SUAS revisada com novos mecanismos de gestão, financiamento e controle social.',
+disp:`• Revisa os Pactos de Aprimoramento do SUAS
+• Regulamenta o Índice de Gestão Descentralizada (IGD)
+• Disciplina o Plano Municipal/Estadual de Assistência Social`,
+tags:['NOB SUAS 2012','IGD','Pacto','Plano Municipal'],link:'https://www.mds.gov.br/webarquivos/arquivo/assistencia_social/nob_suas_2012.pdf',tema:'gestao-financiamento'},
+
+{id:18,o:'cnas',tipo:'Resolução CNAS',ano:2013,novo:false,rev:null,revoga:[],
+num:'Resolução CNAS nº 01/2013',tit:'Reordenamento dos Serviços de Acolhimento',
+ementa:'Dispõe sobre o reordenamento dos serviços de acolhimento.',
+disp:`• Abrigos: capacidade máxima de 20 pessoas
+• Casas-lares: até 10 pessoas, com educador residente
+• Repúblicas para jovens adultos egressos de acolhimento
+• Residências Inclusivas para PcD: até 10 pessoas`,
+tags:['Acolhimento','Abrigo','Casa-Lar','Reordenamento'],link:'https://www.mds.gov.br',tema:'protecao-especial'},
+
+{id:19,o:'cnas',tipo:'Resolução CNAS',ano:2015,novo:false,rev:null,revoga:[],
+num:'Resolução CNAS nº 11/2015',tit:'Vínculo das Entidades com o SUAS',
+ementa:'Regulamentação do vínculo das entidades e organizações de AS com o SUAS.',
+disp:`• Critérios para vinculação ao SUAS via inscrição nos conselhos
+• Regulamenta o CNEAS
+• Distingue entidades de atendimento, assessoramento e defesa de direitos`,
+tags:['Entidades','CNEAS','Vínculo SUAS'],link:'https://www.mds.gov.br',tema:'entidades'},
+
+{id:20,o:'cnas',tipo:'Resolução CNAS',ano:2016,novo:false,rev:null,revoga:[],
+num:'Resolução CNAS nº 07/2016',tit:'Parâmetros do Controle Social no SUAS',
+ementa:'Estabelece os parâmetros de funcionamento do controle social no SUAS.',
+disp:`• Composição paritária: 50% governo + 50% sociedade civil
+• Reuniões mínimas bimestrais obrigatórias
+• Autonomia política e financeira dos conselhos
+• Disciplina as Conferências de Assistência Social`,
+tags:['Controle Social','Conselhos','CNAS','CEAS','CMAS','Conferência'],link:'https://www.mds.gov.br',tema:'controle-social'},
+
+{id:21,o:'cnas',tipo:'Resolução CNAS',ano:2019,novo:false,rev:null,revoga:[],
+num:'Resolução CNAS nº 06/2019',tit:'Parâmetros para Residências Inclusivas',
+ementa:'Estabelece parâmetros de funcionamento das Residências Inclusivas para PcD.',
+disp:`• Capacidade máxima de 10 pessoas
+• Equipe mínima: assistente social, psicólogo e cuidadores
+• Critérios de elegibilidade: PcD adultas em situação de dependência`,
+tags:['Residência Inclusiva','Deficiência','PcD','Proteção Especial'],link:'https://www.mds.gov.br',tema:'protecao-especial'},
+
+{id:22,o:'cnas',tipo:'Resolução CNAS',ano:2020,novo:false,rev:null,revoga:[],
+num:'Resolução CNAS nº 40/2020',tit:'Proteção Social Emergencial — COVID-19',
+ementa:'Medidas emergenciais de proteção social no SUAS durante a pandemia de COVID-19.',
+disp:`• Flexibiliza o funcionamento dos serviços socioassistenciais
+• Regulamenta atendimento remoto
+• Orienta proteção dos trabalhadores do SUAS`,
+tags:['COVID-19','Emergência','Proteção Social','Pandemia'],link:'https://www.mds.gov.br',tema:'protecao-basica'},
+
+{id:23,o:'cnas',tipo:'Resolução CNAS',ano:2010,novo:false,rev:null,revoga:[],
+num:'Resolução CNAS nº 16/2010',tit:'CAPACITASUAS — Capacitação dos Trabalhadores',
+ementa:'Estabelece parâmetros nacionais para a educação permanente no SUAS.',
+disp:`• Cria o Programa Nacional de Capacitação do SUAS (CAPACITASUAS)
+• Define conteúdos prioritários de formação
+• Regulamenta parcerias com universidades`,
+tags:['Capacitação','CAPACITASUAS','Trabalhadores','Educação Permanente'],link:'https://www.mds.gov.br',tema:'gestao-financiamento'},
+
+{id:24,o:'cnas',tipo:'Resolução CNAS',ano:2023,novo:false,rev:null,revoga:[],
+num:'Resolução CNAS nº 14/2023',tit:'Controle Social — Reuniões Híbridas',
+ementa:'Atualiza diretrizes para o controle social com orientações para reuniões híbridas.',
+disp:`• Videoconferência como modalidade permanente
+• Quórum mínimo para deliberações híbridas
+• Publicidade de atas e gravações`,
+tags:['Controle Social','Conselhos','Digital','Reunião Híbrida'],link:'https://www.mds.gov.br',tema:'controle-social'},
+
+{id:25,o:'cnas',tipo:'Resolução CNAS',ano:2024,novo:false,rev:null,revoga:[],
+num:'Resolução CNAS nº 151/2024',tit:'Reconhecimento de Entidades — Veda Comunidades Terapêuticas',
+ementa:'Critérios para reconhecimento de entidades no SUAS. Veda comunidades terapêuticas. 19/04/2024.',
+disp:`• Define quais entidades integram o SUAS
+• Veda expressamente comunidades terapêuticas nos conselhos de AS
+• CEBAS não substitui a inscrição no conselho`,
+tags:['Entidades','CNEAS','Comunidades Terapêuticas'],link:'https://www.legisweb.com.br/legislacao/?id=458088',tema:'entidades'},
+
+{id:26,o:'cnas',tipo:'Resolução CNAS',ano:2024,novo:false,rev:null,revoga:[],
+num:'Resolução CNAS/MDS nº 117/2024',tit:'Critérios para Transferências — Ação 219G',
+ementa:'Critérios para transferências da Ação 219G, vinculada à Portaria MDS nº 1.044/2024. 17/12/2024.',
+disp:`• Define valores máximos por porte municipal para a Ação 219G
+• Regulamenta elegibilidade para recebimento
+• Articula com a Resolução CIT nº 17/2024`,
+tags:['219G','Estruturação da Rede','Dezembro 2024'],link:'https://in.gov.br/en/web/dou/-/resolucao-cnas/mds-n-177-de-17-de-dezembro-de-2024-602576379',tema:'gestao-financiamento'},
+
+{id:27,o:'cnas',tipo:'Resolução CIT',ano:2024,novo:false,rev:null,revoga:[],
+num:'Resolução CIT nº 17/2024',tit:'Critérios 219G — Comissão Intergestores Tripartite',
+ementa:'Parâmetros pactuados tripartitamente para a Ação 219G. 13/12/2024.',
+disp:`• Parâmetros pactuados (União, estados, municípios)
+• Complementa a Resolução CNAS/MDS nº 117/2024`,
+tags:['CIT','219G','Pacto','Dezembro 2024'],link:'https://www.in.gov.br/en/web/dou/-/resolucao-cit-n-17-de-13-de-dezembro-de-2024-602959829',tema:'gestao-financiamento'},
+
+{id:28,o:'cnas',tipo:'Resolução CNAS',ano:2025,novo:true,rev:null,
+revoga:['Resolução CNAS nº 27/2011 — Assessoramento e Defesa de Direitos no SUAS'],
+num:'Resolução CNAS/MDS nº 182/2025',tit:'Assessoramento e Defesa de Direitos — OSCs (Nova)',
+ementa:'Atualiza diretrizes para enquadramento de serviços de assessoramento. Revogou Resolução CNAS nº 27/2011. 13/02/2025.',
+disp:`• Define atividades de assessoramento e defesa de direitos no SUAS
+• Critérios para enquadramento dos serviços de OSCs
+• Prazo de adequação das OSCs: até 30/04/2026`,
+tags:['OSC','Assessoramento','Defesa de Direitos','2025'],link:'https://aplicacoes.mds.gov.br/snas/regulacao/visualizar.php?codigo=6890',tema:'entidades'},
+
+{id:29,o:'cnas',tipo:'Resolução CNAS',ano:2025,novo:true,rev:null,revoga:[],
+num:'Resolução CNAS/MDS nº 202/2025',tit:'Controle Social do Bolsa Família e CadÚnico',
+ementa:'Orienta os conselhos de AS quanto ao controle social do PBF e CadÚnico. 28/07/2025.',
+disp:`• Mínimo de 10% do IGD/SUAS e IGD/PBF destinados ao controle social
+• Novo percentual vigora a partir de janeiro de 2026
+• Articula conselhos de AS com saúde e educação`,
+tags:['Controle Social','IGD','Bolsa Família','CadÚnico','2025'],link:'https://blog.gesuas.com.br/bolsa-familia-e-cadastro-unico-o-que-muda-com-a-nova-resolucao-cnas-no202-2025/',tema:'controle-social'},
+
+{id:30,o:'cnas',tipo:'Resolução CNAS',ano:2025,novo:true,rev:null,
+revoga:['Resolução CNAS/MDS nº 165/2024 — Comissões Permanentes do CNAS','Resolução CNAS/MDS nº 181/2024 — Comissões Permanentes do CNAS'],
+num:'Resolução CNAS nº 207/2025',tit:'Recomposição das Comissões Permanentes do CNAS',
+ementa:'Define nova composição das comissões permanentes do CNAS. Revogou Res. nº 165/2024 e nº 181/2024.',
+disp:`Nova composição de 5 comissões permanentes:
+• Comissão de Controle Social
+• Comissão de Financiamento e Orçamento
+• Comissão de Política da Assistência Social
+• Comissão de Normas
+• Comissão de Acompanhamento de Benefícios`,
+tags:['CNAS','Comissões Permanentes','2025'],link:'https://www.blogcnas.com/post/cnas-recomp%C3%B5e-comiss%C3%B5es-permanentes-por-meio-da-resolu%C3%A7%C3%A3o-n%C2%BA-207-2025',tema:'controle-social'},
+
+{id:31,o:'cnas',tipo:'Resolução CNAS',ano:2025,novo:true,rev:null,revoga:[],
+num:'Resolução CNAS nº 213/2025',tit:'Parâmetros para Benefícios Eventuais no SUAS',
+ementa:'Estabelece parâmetros para concessão de benefícios eventuais. DOU 28/10/2025.',
+disp:`• Benefícios eventuais preferencialmente em pecúnia
+• Proíbe exigência de CadÚnico como critério obrigatório
+• Situações: gestação, nascimento, morte, desastre, violência, situação de rua
+• Órgãos têm 1 ano para adequar normativas locais`,
+tags:['Benefícios Eventuais','CadÚnico','Desburocratização','2025'],link:'https://www.in.gov.br/web/dou/-/resolucao-cnas-n-213-de-28-de-outubro-de-2025-665161180',tema:'protecao-basica'},
+
+{id:32,o:'mds',tipo:'Portaria MDS',ano:2015,novo:false,
+rev:{por:'Portaria MDS nº 1.043/2024',motivo:'Revogada pela nova regulamentação do cofinanciamento federal do SUAS fundo a fundo, que criou os quatro blocos de financiamento, modernizou a prestação de contas (migrando para o AgilizaSUAS) e incorporou as regras de guarda documental da Portaria SNAS nº 124/2017.'},
+revoga:[],
+num:'Portaria MDS nº 113/2015',tit:'Cofinanciamento Federal do SUAS — Fundo a Fundo',
+ementa:'Regulamentava a transferência e prestação de contas do cofinanciamento federal do SUAS fundo a fundo. Revogada pela Portaria MDS nº 1.043/2024.',
+disp:`• Regulamentava as transferências fundo a fundo do FNAS
+• Definia regras de execução dos recursos
+• Disciplinava o Plano de Ação no SUASWEB (sistema hoje obsoleto)`,
+tags:['Cofinanciamento','Fundo a Fundo','FNAS'],link:'https://www.mds.gov.br',tema:'gestao-financiamento'},
+
+{id:33,o:'mds',tipo:'Portaria SNAS',ano:2017,novo:false,
+rev:{por:'Portaria MDS nº 1.043/2024',motivo:'Revogada pela Portaria MDS nº 1.043/2024, que incorporou as regras de guarda documental em seu próprio texto, reduzindo o número de normas dispersas sobre transferências fundo a fundo.'},
+revoga:[],
+num:'Portaria SNAS nº 124/2017',tit:'Guarda Documental dos Recursos Fundo a Fundo',
+ementa:'Disciplinava a guarda e organização dos documentos referentes aos recursos do cofinanciamento fundo a fundo. Revogada pela Portaria MDS nº 1.043/2024.',
+disp:`• Definia prazos mínimos de guarda dos documentos
+• Estabelecia organização dos arquivos de prestação de contas
+• Orientava gestores municipais e estaduais sobre documentação exigida`,
+tags:['Guarda Documental','Prestação de Contas','Fundo a Fundo'],link:'https://www.mds.gov.br',tema:'gestao-financiamento'},
+
+{id:34,o:'mds',tipo:'Portaria MDS',ano:2020,novo:false,
+rev:{por:'Portaria MDS nº 1.044/2024',motivo:'Revogada pela nova regulamentação das transferências fundo a fundo da Ação 219G, que ampliou o prazo de repasse a entidades de 90 para 180 dias, permitiu GND4 para entidades via MROSC, extinguiu restrições desnecessárias e alargou o uso de emendas parlamentares.'},
+revoga:[],
+num:'Portaria MC nº 580/2020',tit:'Transferências Fundo a Fundo — Ação 219G (antiga)',
+ementa:'Regulamentava os recursos da Ação Orçamentária 219G fundo a fundo. Revogada pela Portaria MDS nº 1.044/2024.',
+disp:`• Regulamentava as transferências da Ação 219G
+• Definia critérios para GND3 e GND4
+• Estabelecia prazo de 90 dias para repasse a entidades`,
+tags:['219G','GND4','Fundo a Fundo'],link:'https://www.mds.gov.br',tema:'gestao-financiamento'},
+
+{id:35,o:'mds',tipo:'Portaria MDS',ano:2022,novo:false,
+rev:{por:'Portaria MDS nº 1.058/2025',motivo:'Revogada pela nova regulamentação da gestão de condicionalidades do PBF, que atualizou todos os procedimentos (identificação, registro, verificação, repercussão e recursos), definiu o papel de cada ministério e regulamentou o sistema SICON para as condicionalidades de educação.'},
+revoga:[],
+num:'Portaria MC nº 766/2022',tit:'Gestão de Condicionalidades do PBF (antiga)',
+ementa:'Regulamentava a gestão de condicionalidades do Programa Bolsa Família. Revogada pela Portaria MDS nº 1.058/2025.',
+disp:`• Regulamentava as condicionalidades de saúde e educação do PBF
+• Definia os procedimentos de gestão e os efeitos do descumprimento
+• Base anterior para o sistema SICON`,
+tags:['Condicionalidades','Bolsa Família','SICON'],link:'https://www.mds.gov.br',tema:'protecao-basica'},
+
+{id:36,o:'mds',tipo:'Portaria MDS',ano:2023,novo:false,
+rev:{por:'Portaria MDS nº 887/2023 — Revogada pela Portaria MDS nº 1.041/2024',motivo:'A Portaria MDS nº 887/2023 (IGD Bolsa Família) foi revogada pela Portaria MDS nº 1.041/2024. Esta portaria tratava apenas dos beneficiários do Bolsa Família.'},
+revoga:[],
+num:'Portaria MDS nº 887/2023',tit:'IGD Bolsa Família (versão anterior ao 1.041/2024)',
+ementa:'Regulamentava o IGD para beneficiários do Bolsa Família. Revogada pela Portaria MDS nº 1.041/2024.',
+disp:`• Regulamentava o Índice de Gestão Descentralizada do Bolsa Família
+• Definia o valor unitário de R$ 4,00 por cadastro
+• Estabelecia as taxas mínimas de desempenho anteriores`,
+tags:['IGD','Bolsa Família'],link:'https://www.mds.gov.br',tema:'gestao-financiamento'},
+
+{id:37,o:'mds',tipo:'Portaria MDS',ano:2024,novo:false,
+rev:{por:'Portaria SNAS/MDS nº 47/2025',motivo:'Revogada pela nova portaria que atualizou o rol de veículos, equipamentos e materiais permanentes, incorporando as diretrizes da Portaria MDS nº 1.044/2024 e incluindo calamidades e atendimento a migrantes/refugiados nos Anexos I e II.'},
+revoga:['Portaria MDS nº 69/2022 — Rol anterior de Veículos e Equipamentos do SUAS'],
+num:'Portaria MDS nº 104/2024',tit:'Rol de Veículos, Equipamentos e Materiais (2024)',
+ementa:'Definia o rol padronizado de GND4 adquiríveis com recursos federais. Revogada pela Portaria SNAS/MDS nº 47/2025.',
+disp:`• Padronizava itens adquiríveis com recursos federais (GND4)
+• Incluía Serviço de Proteção em Calamidades
+• Considerava atendimento à população migrante`,
+tags:['Equipamentos','Veículos','GND4'],link:'https://fnas.mds.gov.br/nova-portaria-mds-no-104-2024/',tema:'gestao-financiamento'},
+
+{id:38,o:'mds',tipo:'Portaria MDS',ano:2018,novo:false,rev:null,revoga:[],
+num:'Portaria MDS nº 464/2018',tit:'Programa Criança Feliz',
+ementa:'Regulamenta o Programa Criança Feliz voltado para o desenvolvimento integral na primeira infância.',
+disp:`• Público: crianças 0–3 anos do Bolsa Família; 0–6 anos com BPC
+• Visitas domiciliares mensais por visitadores
+• Equipe: visitadores, supervisores e coordenadores`,
+tags:['Criança Feliz','Primeira Infância','Visita Domiciliar'],link:'https://www.mds.gov.br',tema:'protecao-basica'},
+
+{id:39,o:'mds',tipo:'Portaria MDS',ano:2019,novo:false,rev:null,revoga:[],
+num:'Portaria MDS nº 09/2019',tit:'Serviço Especializado em Abordagem Social',
+ementa:'Regulamenta o Serviço Especializado em Abordagem Social para pessoas em situação de rua.',
+disp:`• Equipe mínima para abordagens nos espaços públicos
+• Rotinas e protocolos de abordagem diurna e noturna
+• Articulação com rede socioassistencial`,
+tags:['Abordagem Social','Situação de Rua','Proteção Especial'],link:'https://www.mds.gov.br',tema:'protecao-especial'},
+
+{id:40,o:'mds',tipo:'Portaria MDS',ano:2021,novo:false,rev:null,revoga:[],
+num:'Portaria MDS nº 86/2021',tit:'Proteção Social Básica no Domicílio — Idoso e PcD',
+ementa:'Regulamenta o Serviço de Proteção Social Básica no Domicílio para idosos e PcD.',
+disp:`• Público: idosos e PcD com dependência e vínculos frágeis
+• Visitas domiciliares e ações preventivas
+• Equipe técnica mínima referenciada no CRAS`,
+tags:['Idoso','Deficiência','Domicílio','Proteção Básica'],link:'https://www.mds.gov.br',tema:'protecao-basica'},
+
+{id:41,o:'mds',tipo:'Portaria MDS',ano:2023,novo:false,rev:null,revoga:[],
+num:'Portaria MDS nº 137/2023',tit:'Programa Pé-de-Meia',
+ementa:'Regulamenta o Pé-de-Meia de incentivo financeiro-educacional para estudantes do ensino médio.',
+disp:`• Elegibilidade: estudantes do ensino médio público inscritos no CadÚnico
+• Incentivo por frequência e por conclusão
+• Pagamento via conta poupança social digital`,
+tags:['Pé-de-Meia','Educação','Ensino Médio','Adolescentes'],link:'https://www.mds.gov.br',tema:'protecao-basica'},
+
+{id:42,o:'mds',tipo:'Portaria MDS',ano:2023,novo:false,rev:null,revoga:[],
+num:'Portaria MDS nº 897/2023',tit:'Gestão dos Benefícios do Programa Bolsa Família',
+ementa:'Estabelece normas e procedimentos para a gestão dos benefícios do PBF. Alterada pela Portaria MDS nº 1.084/2025.',
+disp:`• Define tipos de benefícios: BRC, Complementar, Primeira Infância, BVA
+• Regulamenta inclusão, manutenção, suspensão e cancelamento
+• Trata da regra de proteção (saída gradual)`,
+tags:['Bolsa Família','Benefícios','Revisão Cadastral'],link:'https://www.mds.gov.br',tema:'protecao-basica'},
+
+{id:43,o:'mds',tipo:'Portaria MDS',ano:2024,novo:false,rev:null,revoga:[],
+num:'Portaria MDS nº 71/2024',tit:'Orientações Técnicas para o CRAS',
+ementa:'Orientações para implantação e funcionamento do CRAS como referência da proteção social básica.',
+disp:`• Território de abrangência por porte do município
+• Equipe mínima: 2 técnicos nível superior (1 assistente social) + 2 nível médio + coordenador
+• Funções: oferta do PAIF, gestão territorial e referência da rede básica`,
+tags:['CRAS','Proteção Básica','Território','PAIF'],link:'https://www.mds.gov.br',tema:'protecao-basica'},
+
+{id:44,o:'mds',tipo:'Portaria MDS',ano:2024,novo:false,rev:null,revoga:[],
+num:'Portaria MDS nº 72/2024',tit:'Orientações Técnicas para o CREAS',
+ementa:'Orientações para implantação e funcionamento do CREAS como referência da proteção especial.',
+disp:`• Cobertura: CREAS municipal ou regional
+• Equipe: coordenador, assistente social, psicólogo, advogado, pedagogo e nível médio
+• PAEFI como serviço central obrigatório`,
+tags:['CREAS','Proteção Especial','PAEFI','Média Complexidade'],link:'https://www.mds.gov.br',tema:'protecao-especial'},
+
+{id:45,o:'mds',tipo:'Portaria MDS',ano:2024,novo:false,rev:null,
+revoga:['Portaria MDS nº 887/2023 — IGD Bolsa Família (versão anterior)','Portaria MDS nº 950/2023 — IGD CadÚnico (versão anterior)'],
+num:'Portaria MDS nº 1.041/2024',tit:'IGD — Índice de Gestão Descentralizada do PBF e CadÚnico',
+ementa:'Regulamenta o IGD-PBF e IGD-E. Revogou as Portarias nº 887/2023 e nº 950/2023. 23/12/2024.',
+disp:`VALOR UNITÁRIO: reduzido de R$ 4,00 para R$ 3,25 (base estimada ampliada)
+
+TAXAS MÍNIMAS DE DESEMPENHO 2025:
+• TAC  — Taxa de Atualização Cadastral:         mínimo 70%
+• TAFE — Atualização Família Extrema Pobreza:   mínimo 40%
+• TAAS — Acompanhamento Agenda de Saúde:        mínimo 40%
+
+• Mínimo 3% dos recursos destinados ao controle social (conselhos)
+• Isenção de redutor para saldos até R$ 90.000,00`,
+tags:['IGD','Bolsa Família','CadÚnico','TAC','TAFE','TAAS','Dezembro 2024'],link:'https://www.in.gov.br/web/dou/-/portaria-mds-n-1.041-de-23-de-dezembro-de-2024-603873916',tema:'gestao-financiamento'},
+
+{id:46,o:'mds',tipo:'Portaria MDS',ano:2024,novo:false,rev:null,
+revoga:['Portaria MDS nº 113/2015 — Cofinanciamento Federal do SUAS Fundo a Fundo','Portaria SNAS nº 124/2017 — Guarda Documental dos Recursos Fundo a Fundo'],
+num:'Portaria MDS nº 1.043/2024',tit:'Cofinanciamento Federal do SUAS — Fundo a Fundo',
+ementa:'Regulamenta transferência, execução e prestação de contas do cofinanciamento fundo a fundo. Revogou a Portaria MDS nº 113/2015. 24/12/2024.',
+disp:`BLOCOS DE FINANCIAMENTO:
+   I.  Proteção Social Básica
+   II. Proteção Social Especial
+   III.Gestão do SUAS
+   IV. Gestão do Bolsa Família e CadÚnico
+
+PRESTAÇÃO DE CONTAS — via AgilizaSUAS:
+• Exercício 2024: Gestores até 30/09/2025 | Conselhos até 31/12/2025
+• A partir de 2025: prazo até 1º de março do ano seguinte`,
+tags:['Cofinanciamento','Fundo a Fundo','FNAS','AgilizaSUAS','Blocos','Dezembro 2024'],link:'https://www.in.gov.br/en/web/dou/-/portaria-mds-n-1.043-de-24-de-dezembro-2024-603879318',tema:'gestao-financiamento'},
+
+{id:47,o:'mds',tipo:'Portaria MDS',ano:2024,novo:false,rev:null,
+revoga:['Portaria MC nº 580/2020 — Transferências Fundo a Fundo Ação 219G (antiga)'],
+num:'Portaria MDS nº 1.044/2024',tit:'Transferências Fundo a Fundo — Ação Orçamentária 219G',
+ementa:'Regulamenta os recursos da Ação 219G. Revogou a Portaria nº 580/2020. 24/12/2024.',
+disp:`• Tetos por porte em consonância com Res. CNAS/MDS nº 117/2024 e CIT nº 17/2024
+• Repasse a entidades: ampliado de 90 para 180 dias
+• Permite GND4 para entidades via MROSC (Lei nº 13.019/2014)
+• GND3: operacionalizado pelo EstruturaSUAS
+• Emendas parlamentares: serviços, gestão e controle social`,
+tags:['219G','GND3','GND4','Emendas Parlamentares','Dezembro 2024'],link:'https://www.in.gov.br/en/web/dou/-/portaria-mds-n-1.044-de-24-de-dezembro-de-2024-603880830',tema:'gestao-financiamento'},
+
+{id:48,o:'mds',tipo:'Portaria MDS',ano:2024,novo:false,rev:null,revoga:[],
+num:'Portaria MDS nº 1.045/2024',tit:'Ações Estruturantes — Emendas de Bancada e Comissão 2025',
+ementa:'Define critérios para execução de emendas de bancada e comissão para 2025. LC nº 210/2024. 24/12/2024.',
+disp:`• Cumpre art. 15 da Lei Complementar Federal nº 210/2024
+• Critérios para emendas parlamentares de bancada e comissão
+• Prioridades e fluxos de execução dos projetos estruturantes 2025`,
+tags:['Emendas Parlamentares','Bancada','Comissão','Ações Estruturantes'],link:'https://www.in.gov.br/en/web/dou/-/portaria-mds-n-1.045-de-24-de-dezembro-de-2024-603886592',tema:'gestao-financiamento'},
+
+{id:49,o:'mds',tipo:'Portaria MDS',ano:2025,novo:true,rev:null,
+revoga:['Portaria MC nº 766/2022 — Gestão de Condicionalidades do PBF (antiga)'],
+num:'Portaria MDS nº 1.058/2025',tit:'Gestão de Condicionalidades do Programa Bolsa Família',
+ementa:'Regulamenta a gestão de condicionalidades do PBF. Revogou Portaria MC nº 766/2022. 18/02/2025.',
+disp:`• Regulamenta todas as etapas: identificação, registro, verificação, repercussão e recursos
+• Define papel do MDS, MEC e Ministério da Saúde
+• Regulamenta o sistema SICON para condicionalidades de educação
+• Efeitos sobre adolescentes 16–18 anos: exclusivamente sobre o BVA`,
+tags:['Condicionalidades','Bolsa Família','SICON','2025'],link:'https://www.mds.gov.br',tema:'protecao-basica'},
+
+{id:50,o:'mds',tipo:'Portaria MDS',ano:2025,novo:true,rev:null,revoga:[],
+num:'Portaria MDS nº 1.084/2025',tit:'Regra de Proteção do PBF e Prontuário Eletrônico–CadÚnico',
+ementa:'Altera a Portaria MDS nº 897/2023: novas regras de proteção e integração do prontuário ao CadÚnico. 14/05/2025.',
+disp:`• Altera as regras de proteção do Bolsa Família (saída gradual)
+• Integração do prontuário eletrônico ao CadÚnico
+• Informações do prontuário subsidiam a gestão de benefícios`,
+tags:['Bolsa Família','Regra de Proteção','Prontuário Eletrônico','CadÚnico','2025'],link:'https://www.in.gov.br/en/web/dou/-/portaria-mds-n-1.084-de-14-de-maio-de-2025-629477045',tema:'protecao-basica'},
+
+{id:51,o:'mds',tipo:'Portaria SNAS/MDS',ano:2025,novo:true,rev:null,
+revoga:['Portaria MDS nº 104/2024 — Rol de Veículos, Equipamentos e Materiais Permanentes do SUAS'],
+num:'Portaria SNAS/MDS nº 47/2025',tit:'Rol de Veículos, Equipamentos e Materiais Permanentes (Atualizado)',
+ementa:'Atualiza o rol padronizado de GND4. Revogou Portaria SNAS/MDS nº 104/2024. 25/04/2025.',
+disp:`• Atualiza Anexos I e II com base nas diretrizes da Portaria MDS nº 1.044/2024
+• Colunas para calamidade pública e atendimento a migrantes
+• Vinculação mínima: 3 anos para equipamentos, 5 anos para veículos`,
+tags:['Equipamentos','Veículos','GND4','219G','2025'],link:'https://www.in.gov.br',tema:'gestao-financiamento'},
+
+{id:52,o:'mds',tipo:'Portaria MDS',ano:2025,novo:true,rev:null,revoga:[],
+num:'Portarias MDS — Plano Nacional de Cuidados (Dez/2025)',tit:'Plano Nacional de Cuidados — 79 Iniciativas, R$ 25 bilhões',
+ementa:'Três portarias de 15/12/2025 instituem o Plano Nacional de Cuidados com R$ 25 bilhões até 2027.',
+disp:`PORTARIA 1 — Ações (79 iniciativas em 5 eixos):
+Eixo 1: Direitos de quem cuida e de quem necessita de cuidados
+Eixo 2: Compatibilização trabalho e necessidades familiares
+Eixo 3: Trabalho decente para trabalhadoras do cuidado
+Eixo 4: Reconhecimento e valorização do cuidado
+Eixo 5: Governança e gestão do Plano
+Inclui: cuidotecas, lavanderias públicas, capacitação, creches
+
+PORTARIA 2 — Governança: Comitê Estratégico (paritário) + Comitê Gestor (20 ministérios)
+
+PORTARIA 3 — Adesão: estados, DF e municípios
+• Protocolo integrado SUS/SUAS para cuidado de idosos no domicílio
+• Investimento: R$ 25 bilhões até 2027`,
+tags:['Plano Nacional de Cuidados','Cuidotecas','Idoso','SUS/SUAS','2025'],link:'https://www.gov.br/mds/pt-br/noticias-e-conteudos/desenvolvimento-social/noticias-desenvolvimento-social/plano-nacional-de-cuidados-tera-r-25-bilhoes-do-governo-do-brasil',tema:'cuidados'},
+
+{id:53,o:'fnas',tipo:'Resolução FNAS',ano:2016,novo:false,rev:null,revoga:[],
+num:'Resolução FNAS nº 01/2016',tit:'Critérios de Partilha dos Recursos do FNAS',
+ementa:'Estabelece critérios de partilha dos recursos do FNAS para cofinanciamento.',
+disp:`• Variáveis: IDH, população em vulnerabilidade, desempenho da gestão
+• Repasses mensais automáticos fundo a fundo
+• Cronograma financeiro anual
+• Regras de suspensão por inadimplência`,
+tags:['FNAS','Partilha','Cofinanciamento','IDH'],link:'https://fnas.mds.gov.br',tema:'gestao-financiamento'},
+
+{id:54,o:'fnas',tipo:'Resolução FNAS',ano:2019,novo:false,rev:null,revoga:[],
+num:'Resolução FNAS nº 03/2019',tit:'Prestação de Contas dos Recursos do FNAS',
+ementa:'Dispõe sobre procedimentos de prestação de contas dos recursos transferidos pelo FNAS.',
+disp:`• Prazos e documentos exigidos na prestação de contas
+• Análise pelo FNAS e aprovação pelo conselho
+• Inadimplência e tomada de contas especial
+• Migração para o AgilizaSUAS conforme Portaria MDS nº 1.043/2024`,
+tags:['FNAS','Prestação de Contas','Controle','AgilizaSUAS'],link:'https://fnas.mds.gov.br',tema:'gestao-financiamento'},
+
+{id:55,o:'fnas',tipo:'Resolução FNAS',ano:2020,novo:false,rev:null,revoga:[],
+num:'Resolução FNAS nº 02/2020',tit:'Elegibilidade para Recebimento de Recursos Federais',
+ementa:'Define condições que estados e municípios devem cumprir para recebimento de recursos do FNAS.',
+disp:`CONDIÇÕES OBRIGATÓRIAS:
+• Conselho de AS paritário instalado e em funcionamento
+• Plano Municipal/Estadual de AS aprovado pelo conselho
+• Fundo Municipal/Estadual de AS criado por lei
+• Gestor da AS formalmente designado`,
+tags:['FNAS','Habilitação','Elegibilidade','Fundo Municipal'],link:'https://fnas.mds.gov.br',tema:'gestao-financiamento'},
+];
+
+// ════════════════ ESTADO ════════════════
+let fo='todos',fx='todos',sq='',itemAtual=null;
+let favs=JSON.parse(localStorage.getItem('dslex_fv')||'[]');
+const BC={cnas:'bc',mds:'bm',fnas:'bf',lei:'bl'};
+const BD={cnas:'#2563eb',mds:'#7c3aed',fnas:'#d97706',lei:'#059669'};
+
+function atualizarStats(){
+  const tot=LEG.length, rv=LEG.filter(i=>i.rev).length;
+  document.getElementById('stT').textContent=tot;
+  document.getElementById('stV').textContent=tot-rv;
+  document.getElementById('stR').textContent=rv;
+  document.getElementById('stN').textContent=LEG.filter(i=>i.novo).length;
+}
+function hl(t,q){if(!q)return t;return t.replace(new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi'),'<mark>$1</mark>')}
+
+function mkCard(item,cid,delay,q){
+  const isRev=!!item.rev;
+  const d=document.createElement('div');
+  d.className=`card ${item.o}${isRev?' rv':''}`;
+  d.style.animationDelay=delay+'s';
+  const nb=item.novo?`<span class="bdg bnov">🆕 NOVO</span>`:'';
+  const rb=isRev?`<span class="bdg brev">🚫 REVOGADA</span>`:'';
+  const banner=isRev?`<div class="rbanner"><span class="rbanner-i">⚠️</span><div class="rbanner-t">Revogada por: <em>${item.rev.por}</em></div></div>`:'';
+  d.innerHTML=`<div class="ch"><span class="bdg ${BC[item.o]||'bl'}">${item.tipo}</span>${rb}${nb}<span class="cano">${item.ano}</span></div><div class="cnum">${hl(item.num,q)}</div><div class="ctit">${hl(item.tit,q)}</div><div class="ctags">${item.tags.slice(0,3).map(t=>`<span class="tag${isRev?' tr':''}">${t}</span>`).join('')}</div>${banner}`;
+  d.onclick=()=>abrirDet(item);
+  document.getElementById(cid).appendChild(d);
+}
+
+function getFiltrada(){
+  let l=[...LEG].sort((a,b)=>b.ano-a.ano||b.id-a.id);
+  if(fo!=='todos')l=l.filter(i=>i.o===fo);
+  if(fx==='vigente') l=l.filter(i=>!i.rev);
+  if(fx==='revogada')l=l.filter(i=>!!i.rev);
+  if(fx==='novo')    l=l.filter(i=>i.novo);
+  if(sq){const q=sq.toLowerCase();l=l.filter(i=>i.num.toLowerCase().includes(q)||i.tit.toLowerCase().includes(q)||i.ementa.toLowerCase().includes(q)||i.tags.some(t=>t.toLowerCase().includes(q))||(i.rev&&i.rev.por.toLowerCase().includes(q)))}
+  return l;
+}
+
+function renderTodos(){
+  const q=sq.toLowerCase().trim(),l=getFiltrada();
+  const cl=document.getElementById('cardList');cl.innerHTML='';
+  const rc=document.getElementById('rcnt');
+  if(q||fx!=='todos'){rc.textContent=`${l.length} norma${l.length!==1?'s':''} encontrada${l.length!==1?'s':''}`;rc.classList.add('show')}else rc.classList.remove('show');
+  document.getElementById('emptyState').style.display=l.length?'none':'block';
+  l.forEach((item,i)=>mkCard(item,'cardList',i*.02,q));
+}
+
+function renderOrgao(){
+  const orgs=[
+    {id:'cnas',n:'CNAS',icon:'⚖️',full:'Conselho Nacional de Assistência Social',lbl:'resoluções',cls:'oc-cnas'},
+    {id:'mds',n:'MDS',icon:'🏛️',full:'Ministério do Desenvolvimento Social',lbl:'portarias',cls:'oc-mds'},
+    {id:'fnas',n:'FNAS',icon:'💰',full:'Fundo Nacional de Assistência Social',lbl:'normas',cls:'oc-fnas'},
+    {id:'lei',n:'Leis',icon:'📜',full:'Legislação Federal — LOAS, ECA, LC',lbl:'leis',cls:'oc-lei'},
+  ];
+  const g=document.getElementById('orgGrid');g.innerHTML='';
+  orgs.forEach(o=>{
+    const cnt=LEG.filter(i=>i.o===o.id).length;
+    const rv=LEG.filter(i=>i.o===o.id&&i.rev).length;
+    const b=document.createElement('button');b.className=`oc ${o.cls}`;
+    b.innerHTML=`<span class="oi">${o.icon}</span><div class="on2">${o.n}</div><div class="of2">${o.full}</div><span class="ocnt">${cnt} ${o.lbl}${rv?` · <span style="color:var(--rev)">${rv} revog.</span>`:''}`;
+    b.onclick=()=>{fo=o.id;sq='';fx='todos';document.getElementById('searchInput').value='';document.getElementById('btnClear').classList.remove('show');document.querySelectorAll('.fx').forEach(f=>f.classList.toggle('on',f.dataset.fx==='todos'));switchTab('todos');document.querySelectorAll('#chipsFiltro .chip').forEach(c=>c.classList.toggle('on',c.dataset.f===o.id));renderTodos()};
+    g.appendChild(b);
+  });
+}
+
+function renderTema(){
+  const el=document.getElementById('temaList');el.innerHTML='';
+  TEMAS.forEach(t=>{
+    const tot=LEG.filter(i=>i.tema===t.id).length;
+    const rv=LEG.filter(i=>i.tema===t.id&&i.rev).length;
+    const d=document.createElement('div');d.className='tc';
+    d.innerHTML=`<div class="tic" style="background:${t.bg}">${t.icon}</div><div class="tin"><div class="tnom">${t.nome}</div><div class="tcnt">${tot} norma${tot!==1?'s':''}${rv?` · <span style="color:var(--rev)">${rv} revog.</span>`:''}</div></div><div class="tarr">›</div>`;
+    d.onclick=()=>{fo='todos';sq='';fx='todos';document.getElementById('searchInput').value='';document.getElementById('btnClear').classList.remove('show');document.querySelectorAll('.fx').forEach(f=>f.classList.toggle('on',f.dataset.fx==='todos'));switchTab('todos');document.querySelectorAll('#chipsFiltro .chip').forEach(c=>c.classList.toggle('on',c.dataset.f==='todos'));const l=LEG.filter(i=>i.tema===t.id).sort((a,b)=>b.ano-a.ano);const cl=document.getElementById('cardList');cl.innerHTML='';const rc=document.getElementById('rcnt');rc.textContent=`${l.length} norma${l.length!==1?'s':''} — ${t.nome}`;rc.classList.add('show');document.getElementById('emptyState').style.display=l.length?'none':'block';l.forEach((item,i)=>mkCard(item,'cardList',i*.02,''))};
+    el.appendChild(d);
+  });
+}
+
+let anoSel=null;
+function renderData(){
+  const anos=[...new Set(LEG.map(i=>i.ano))].sort((a,b)=>b-a);
+  const ca=document.getElementById('chipsAno');ca.innerHTML='';
+  const all=document.createElement('div');all.className='chip on';all.dataset.a='all';all.textContent='Todos';all.onclick=()=>selAno('all');ca.appendChild(all);
+  anos.forEach(a=>{const c=document.createElement('div');c.className='chip';c.dataset.a=a;c.innerHTML=`${a}${a>=2025?' 🔴':''}`;c.onclick=()=>selAno(a);ca.appendChild(c)});
+  renderDataCards();
+}
+function selAno(a){document.querySelectorAll('#chipsAno .chip').forEach(c=>c.classList.toggle('on',c.dataset.a===String(a)));anoSel=a==='all'?null:+a;renderDataCards()}
+function renderDataCards(){
+  const el=document.getElementById('dataList');el.innerHTML='';
+  const lista=anoSel?LEG.filter(i=>i.ano===anoSel):[...LEG].sort((a,b)=>b.ano-a.ano||b.id-a.id);
+  if(!lista.length)return;
+  const grupos={};lista.forEach(i=>{if(!grupos[i.ano])grupos[i.ano]=[];grupos[i.ano].push(i)});
+  let d=0;Object.keys(grupos).sort((a,b)=>b-a).forEach(ano=>{
+    const rv=grupos[ano].filter(i=>i.rev).length;
+    const lbl=document.createElement('div');lbl.className='slbl';
+    lbl.innerHTML=`${ano}${+ano>=2025?' 🔴':''} ${rv?`<span style="font-size:9px;color:var(--rev);font-weight:600">(${rv} revog.)</span>`:''}`;
+    el.appendChild(lbl);
+    grupos[ano].forEach(item=>{
+      const isRev=!!item.rev;
+      const dd=document.createElement('div');dd.className=`card ${item.o}${isRev?' rv':''}`;dd.style.animationDelay=(d*.016)+'s';
+      const nb=item.novo?`<span class="bdg bnov">🆕 NOVO</span>`:'';
+      const rb=isRev?`<span class="bdg brev">🚫 REVOGADA</span>`:'';
+      dd.innerHTML=`<div class="ch"><span class="bdg ${BC[item.o]||'bl'}">${item.tipo}</span>${rb}${nb}<span class="cano">${item.ano}</span></div><div class="cnum">${item.num}</div><div class="ctit">${item.tit}</div><div class="ctags">${item.tags.slice(0,3).map(t=>`<span class="tag${isRev?' tr':''}">${t}</span>`).join('')}</div>${isRev?`<div class="rbanner"><span class="rbanner-i">⚠️</span><div class="rbanner-t">Revogada por: <em>${item.rev.por}</em></div></div>`:''}`;
+      dd.onclick=()=>abrirDet(item);el.appendChild(dd);d++;
+    });
+  });
+}
+
+function abrirDet(item){
+  itemAtual=item;
+  const isRev=!!item.rev;
+  document.getElementById('dH').className=isRev?'dh rv':'dh';
+  document.getElementById('dBdg').className=`bdg ${BC[item.o]||'bl'}`;
+  document.getElementById('dBdg').textContent=item.tipo;
+  document.getElementById('dNum').className=isRev?'dnum rc':'dnum';
+  document.getElementById('dNum').textContent=item.num;
+  document.getElementById('dDt').textContent=`Publicado em ${item.ano}${isRev?' · ⚠ REVOGADA':item.novo?' · 🆕 Norma recente':''}`;
+  document.getElementById('dTit').textContent=item.tit;
+  document.getElementById('dDiv').style.backgroundColor=isRev?'#b91c1c':(BD[item.o]||'#059669');
+  // caixa revogada
+  const rb=document.getElementById('rBox');
+  if(isRev){
+    document.getElementById('rBoxBody').innerHTML=`Esta norma foi revogada pela <strong>${item.rev.por}</strong>.<br><br>${item.rev.motivo}`;
+    const btn=document.getElementById('rBoxBtn');
+    btn.textContent=`🔗 Ver norma revogadora: ${item.rev.por} →`;
+    btn.onclick=()=>{
+      const alvo=LEG.find(i=>i.num===item.rev.por||i.num.includes(item.rev.por.split(' ').slice(0,4).join(' ')));
+      if(alvo)abrirDet(alvo);else window.open(item.link,'_blank');
+    };
+    rb.style.display='block';
+  }else rb.style.display='none';
+  // caixa revogou
+  const vb=document.getElementById('vBox'),vl=document.getElementById('vLista');
+  if(item.revoga&&item.revoga.length>0){
+    vl.innerHTML='';
+    item.revoga.forEach(r=>{
+      const p=r.split(' — ');
+      const numR=p[0],titR=p[1]||'';
+      const alvo=LEG.find(i=>i.num===numR||i.num.replace(' ⚠ REVOGADA','')===numR);
+      const d=document.createElement('div');d.className='vitem';
+      d.innerHTML=`<span class="vico">🚫</span><div><div class="vitem-num">${numR}</div><div class="vitem-tit">${titR}</div></div>`;
+      if(alvo)d.onclick=()=>abrirDet(alvo);
+      vl.appendChild(d);
+    });
+    vb.style.display='block';
+  }else vb.style.display='none';
+  document.getElementById('dEm').textContent=item.ementa;
+  document.getElementById('dDi').textContent=item.disp;
+  document.getElementById('dTags').innerHTML=item.tags.map(t=>`<span class="dtag${isRev?' dtr':''}">${t}</span>`).join('');
+  document.getElementById('dUrl').textContent=item.link;
+  document.getElementById('btnFav').textContent=favs.includes(item.id)?'⭐':'☆';
+  const bd=document.getElementById('btnDoc');bd.className=isRev?'bdoc brv':'bdoc';
+  document.getElementById('detalhe').classList.add('open');
+}
+document.getElementById('btnBack').onclick=()=>document.getElementById('detalhe').classList.remove('open');
+document.getElementById('btnDoc').onclick=()=>{if(itemAtual)window.open(itemAtual.link,'_blank')};
+document.getElementById('dUrl').onclick=()=>{if(itemAtual)window.open(itemAtual.link,'_blank')};
+document.getElementById('btnShare').onclick=()=>{
+  if(!itemAtual)return;
+  const isRev=!!itemAtual.rev;
+  const txt=`${itemAtual.num}${isRev?'\n⚠ REVOGADA por '+itemAtual.rev.por:''}\n${itemAtual.tit}\n\n${itemAtual.ementa}\n\nAcesse: ${itemAtual.link}`;
+  if(navigator.share)navigator.share({title:itemAtual.num,text:txt});
+  else navigator.clipboard.writeText(txt).then(()=>alert('Copiado para a área de transferência!'));
+};
+document.getElementById('btnFav').onclick=()=>{
+  if(!itemAtual)return;
+  favs.includes(itemAtual.id)?favs=favs.filter(id=>id!==itemAtual.id):favs.push(itemAtual.id);
+  localStorage.setItem('dslex_fv',JSON.stringify(favs));
+  document.getElementById('btnFav').textContent=favs.includes(itemAtual.id)?'⭐':'☆';
+};
+
+function switchTab(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.t===id));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===`panel-${id}`));
+  document.querySelectorAll('.bn').forEach(n=>n.classList.toggle('on',n.dataset.n===id));
+  document.getElementById('mainContent').scrollTop=0;
+}
+document.querySelectorAll('.tab').forEach(t=>{t.onclick=()=>switchTab(t.dataset.t)});
+document.querySelectorAll('.bn').forEach(n=>{n.onclick=()=>{if(n.dataset.n==='salvos'){mostrarSalvos();return}switchTab(n.dataset.n)}});
+
+document.querySelectorAll('.fx').forEach(f=>{
+  f.onclick=()=>{
+    document.querySelectorAll('.fx').forEach(x=>x.classList.remove('on'));f.classList.add('on');
+    fx=f.dataset.fx;
+    if(!document.getElementById('panel-todos').classList.contains('on'))switchTab('todos');
+    renderTodos();
+  }
+});
+document.querySelectorAll('#chipsFiltro .chip').forEach(c=>{
+  c.onclick=()=>{document.querySelectorAll('#chipsFiltro .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');fo=c.dataset.f;renderTodos()}
+});
+
+const inp=document.getElementById('searchInput'),clr=document.getElementById('btnClear');
+inp.oninput=()=>{sq=inp.value.trim();clr.classList.toggle('show',sq.length>0);if(!document.getElementById('panel-todos').classList.contains('on'))switchTab('todos');renderTodos()};
+clr.onclick=()=>{inp.value='';sq='';clr.classList.remove('show');renderTodos();inp.focus()};
+
+function mostrarSalvos(){
+  switchTab('todos');document.querySelectorAll('.bn').forEach(b=>b.classList.toggle('on',b.dataset.n==='salvos'));
+  const l=LEG.filter(i=>favs.includes(i.id));
+  const cl=document.getElementById('cardList');cl.innerHTML='';
+  const rc=document.getElementById('rcnt');rc.textContent=l.length?`${l.length} salva${l.length!==1?'s':''} ⭐`:'Nenhuma norma salva';rc.classList.add('show');
+  document.getElementById('emptyState').style.display=l.length?'none':'block';
+  l.forEach((item,i)=>mkCard(item,'cardList',i*.04,''));
+}
+
+atualizarStats();renderTodos();renderOrgao();renderTema();renderData();
+</script>
+</body>
+</html>
